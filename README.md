@@ -1,111 +1,56 @@
-# OGZF (Organize Files)
+========================================================
+                  OGZF - File Organizer
+========================================================
 
-`ogzf` is a powerful Bash utility for Linux that recursively scans directories, extracts files from nested folders, and automatically organizes them into categorized folders based on their file extensions. It is designed to safely organize large collections of files while preventing accidental data loss through built-in safety mechanisms.
+DESCRIPTION
+    OGZF is a recursive Bash utility that scans a target directory,
+    organizes files into categorized folders based on file type,
+    and automatically resolves duplicate filenames.
 
-## ✨ Features
+USAGE
+    ogzf <main_folder> [--move] [exclude_paths]
+    ogzf <main_folder> [--move] exclude-all <include_paths>
 
-* 📂 Recursive directory scanning
-* 🗂️ Automatic file categorization by extension
-* 🛡️ Safe duplicate file handling
-* 🚫 Exclude specific directories or paths
-* 🎯 Inclusive target mode
-* ⚡ Fast and lightweight Bash implementation
-* 🐧 Works on most Linux distributions
+OPTIONS
+    --move, -m
+        Move files instead of copying them.
 
----
+    exclude-all
+        Inclusive mode. Only the specified files/directories
+        will be organized.
 
-# 🚀 Installation
+CATEGORIES
+    Images         jpg, jpeg, png, gif, bmp, webp, svg
+    Videos         mp4, mkv, avi, mov, wmv, flv, webm
+    Documents      pdf, doc, docx, txt, rtf, odt
+    Spreadsheets   xls, xlsx, csv, ods
+    Audio          mp3, wav, flac, aac, ogg
+    Archives       zip, tar, gz, rar, 7z
+    Others         Any unsupported or unknown extension
 
-Clone the repository and install the script as a system-wide command.
+EXAMPLES
 
-## 1. Clone the Repository
+1. Organize everything (copy mode)
 
-```bash
-git clone https://github.com/raul-2000/ogzf-repo.git
-cd ogzf-repo
-```
+    ogzf "MyMainFolder"
 
-## 2. Make the Script Executable
+2. Move files while excluding specific paths
 
-```bash
-chmod +x ogzf
-```
+    ogzf "MyMainFolder" --move \
+        "excluded/folder,file1/333"
 
-## 3. Install System-Wide
+3. Organize only selected paths (copy mode)
 
-```bash
-sudo cp ogzf /usr/local/bin/
-```
+    ogzf "MyMainFolder" exclude-all \
+        "included/files,files/1,files/2/2"
 
-or
+4. Organize only selected paths (move mode)
 
-```bash
-sudo install -m 755 ogzf /usr/local/bin/ogzf
-```
+    ogzf "MyMainFolder" --move exclude-all \
+        "included/files,files/1,files/2/2"
 
-## 4. Verify Installation
-
-```bash
-ogzf --help
-```
-
-If everything is installed correctly, you can now run `ogzf` from **any directory**.
-
----
-
-# 📖 Basic Usage
-
-Organize the current directory:
-
-```bash
-ogzf
-```
-
-Organize a specific directory:
-
-```bash
-ogzf /path/to/folder
-```
-
----
-
-# 📜 Help
-
-Display all available options:
-
-```bash
-ogzf --help
-```
-
----
-
-# 🛠 Requirements
-
-* Linux
-* Bash
-* Standard GNU utilities
-
-No additional dependencies are required.
-
----
-
-# 📄 License
-
-This project is licensed under the MIT License.
-
----
-
-# 🤝 Contributing
-
-Contributions, bug reports, and feature requests are welcome.
-
-1. Fork the repository.
-2. Create a new branch.
-3. Commit your changes.
-4. Open a Pull Request.
-
----
-
-# ⭐ Support
-
-If you find this project useful, consider giving it a ⭐ on GitHub!
+NOTES
+    • Files are copied by default.
+    • Duplicate filenames are handled automatically.
+    • Paths are comma-separated.
+    • The target output folders are created automatically.
