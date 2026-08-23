@@ -1,31 +1,111 @@
 # OGZF (Organize Files)
 
-`ogzf` is a robust, lightweight, and recursive Bash utility designed to deeply crawl a target directory, extract files, and neatly sort them by type into categorized folders. It features built-in safety controls, duplicate file collision handling, flexible exclusion rules, and an inclusive target mode.
+`ogzf` is a powerful Bash utility for Linux that recursively scans directories, extracts files from nested folders, and automatically organizes them into categorized folders based on their file extensions. It is designed to safely organize large collections of files while preventing accidental data loss through built-in safety mechanisms.
+
+## ✨ Features
+
+* 📂 Recursive directory scanning
+* 🗂️ Automatic file categorization by extension
+* 🛡️ Safe duplicate file handling
+* 🚫 Exclude specific directories or paths
+* 🎯 Inclusive target mode
+* ⚡ Fast and lightweight Bash implementation
+* 🐧 Works on most Linux distributions
 
 ---
 
-## Features
+# 🚀 Installation
 
-- **Recursive Scanning:** Deeply crawls nested directories to extract all files.
-- **Automatic Categorization:** Sorts files by extension into dedicated folders:
-  - 🖼️ **Images:** `jpg`, `jpeg`, `png`, `gif`, `bmp`, `webp`, `svg`
-  - 🎬 **Videos:** `mp4`, `mkv`, `avi`, `mov`, `wmv`, `flv`, `webm`
-  - 📄 **Documents:** `pdf`, `doc`, `docx`, `txt`, `rtf`, `odt`
-  - 📊 **Spreadsheets:** `xls`, `xlsx`, `csv`, `ods`
-  - 🎵 **Audio:** `mp3`, `wav`, `flac`, `aac`, `ogg`
-  - 📦 **Archives:** `zip`, `tar`, `gz`, `rar`, `7z`
-  - 📁 **Others:** Any unmatched extensions
-- **Safe Copy by Default:** Copies files over while leaving your original directory structure completely untouched.
-- **Optional Move Mode (`--move`):** Relocates files directly if you prefer destructive organization.
-- **Collision Prevention:** Automatically appends incremental counters (e.g., `file_1.pdf`) if files share identical names.
-- **Granular Filtering:** Supports both comma-separated exclusions and an inclusive `exclude-all` mode for targeting exact relative paths.
-- **Whitespace Friendly:** Safely handles folder names containing spaces using comma delimiters.
+Clone the repository and install the script as a system-wide command.
+
+## 1. Clone the Repository
+
+```bash
+git clone https://github.com/raul-2000/ogzf-repo.git
+cd ogzf-repo
+```
+
+## 2. Make the Script Executable
+
+```bash
+chmod +x ogzf
+```
+
+## 3. Install System-Wide
+
+```bash
+sudo cp ogzf /usr/local/bin/
+```
+
+or
+
+```bash
+sudo install -m 755 ogzf /usr/local/bin/ogzf
+```
+
+## 4. Verify Installation
+
+```bash
+ogzf --help
+```
+
+If everything is installed correctly, you can now run `ogzf` from **any directory**.
 
 ---
 
-## Installation
+# 📖 Basic Usage
 
-1. Clone or download this repository:
-   ```bash
-   git clone [https://github.com/raul-2000/ogzf-repo.git](https://github.com/raul-2000/ogzf-repo.git)
-   cd ogzf-repo
+Organize the current directory:
+
+```bash
+ogzf
+```
+
+Organize a specific directory:
+
+```bash
+ogzf /path/to/folder
+```
+
+---
+
+# 📜 Help
+
+Display all available options:
+
+```bash
+ogzf --help
+```
+
+---
+
+# 🛠 Requirements
+
+* Linux
+* Bash
+* Standard GNU utilities
+
+No additional dependencies are required.
+
+---
+
+# 📄 License
+
+This project is licensed under the MIT License.
+
+---
+
+# 🤝 Contributing
+
+Contributions, bug reports, and feature requests are welcome.
+
+1. Fork the repository.
+2. Create a new branch.
+3. Commit your changes.
+4. Open a Pull Request.
+
+---
+
+# ⭐ Support
+
+If you find this project useful, consider giving it a ⭐ on GitHub!
