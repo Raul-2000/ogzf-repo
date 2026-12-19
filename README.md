@@ -1,127 +1,115 @@
 # OGZF – Organize Files
 
-**OGZF** (Organize Files) is a powerful recursive Bash utility for Linux that deeply scans a target directory and automatically organizes files into categorized folders based on their extensions.
+**OGZF (Organize Files)** is a lightweight, recursive Bash utility for Linux that scans a target directory and automatically organizes files into categorized folders based on their extensions.
 
-Unlike simple file organizers, OGZF recursively traverses nested directories, safely copies (or moves) files, automatically handles duplicate filenames, and provides flexible inclusion/exclusion modes for precise control over what gets organized.
-
----
+Unlike basic file organizers, OGZF recursively traverses nested directories, safely copies or moves files, handles duplicate filenames automatically, and provides flexible inclusion and exclusion modes for precise control over file organization.
 
 ## ✨ Features
 
-* 📂 Recursive directory scanning
-* 🗃️ Automatic file categorization by extension
-* 📄 Organizes files into dedicated folders
-* 🔁 Automatic duplicate filename handling
-* 🛡️ Safe copy mode by default (original files remain untouched)
-* 🚚 Optional move mode
-* 🚫 Exclude specific files or directories
-* 🎯 Inclusive mode to organize only selected paths
-* ⚡ Lightweight and dependency-free
-* 🐧 Works on most Linux distributions
+- 📂 Recursive directory scanning
+- 🗃️ Automatic file categorization by extension
+- 📄 Dedicated folders for different file types
+- 🔁 Automatic duplicate filename handling
+- 🛡️ Safe copy mode by default
+- 🚚 Optional move mode
+- 🚫 Exclude specific files or directories
+- 🎯 Inclusive mode for selected paths only
+- ⚡ Lightweight and dependency-free
+- 🐧 Designed for Linux distributions
 
 ---
 
-# Installation
+## Installation
 
-## Clone the repository
+### 1. Clone the repository
 
 ```bash
 git clone https://github.com/raul-2000/ogzf-repo.git
 cd ogzf-repo
 ```
 
-## Make the script executable
+### 2. Make the script executable
 
 ```bash
-chmod +x ogzf
+chmod +x ogzf.sh
 ```
 
-## Install system-wide
+### 3. Install system-wide
 
 ```bash
-sudo install -m 755 ogzf /usr/local/bin/ogzf
+sudo install -m 755 ogzf.sh /usr/local/bin/ogzf
 ```
 
-Verify the installation:
+### 4. Verify installation
 
 ```bash
 ogzf --help
 ```
 
-You can now run `ogzf` from anywhere on your system.
+OGZF is now available system-wide. You can run it from any directory without specifying the `.sh` extension.
 
 ---
 
-# Usage
+## Usage
 
-```text
+```bash
 ogzf <main_folder> [--move] [exclude_paths]
 
 ogzf <main_folder> [--move] exclude-all <include_paths>
 ```
 
----
+## Command Options
 
-# Command Options
+| Option | Description |
+|---|---|
+| `--move`, `-m` | Move files instead of copying them. |
+| `exclude-all` | Switch to inclusive mode. Only specified paths are organized. |
 
-| Option         | Description                                                                      |
-| -------------- | -------------------------------------------------------------------------------- |
-| `--move`, `-m` | Move files instead of copying them.                                              |
-| `exclude-all`  | Switch to inclusive mode. Only the specified files or folders will be organized. |
+## File Categories
 
----
+OGZF automatically organizes files into the following categories:
 
-# File Categories
-
-OGZF automatically organizes files into the following categories.
-
-| Category         | Extensions                          |
-| ---------------- | ----------------------------------- |
-| **Images**       | jpg, jpeg, png, gif, bmp, webp, svg |
-| **Videos**       | mp4, mkv, avi, mov, wmv, flv, webm  |
-| **Documents**    | pdf, doc, docx, txt, rtf, odt       |
-| **Spreadsheets** | xls, xlsx, csv, ods                 |
-| **Audio**        | mp3, wav, flac, aac, ogg            |
-| **Archives**     | zip, tar, gz, rar, 7z               |
-| **Others**       | Any unmatched extension             |
+| Category | Extensions |
+|---|---|
+| **Images** | jpg, jpeg, png, gif, bmp, webp, svg |
+| **Videos** | mp4, mkv, avi, mov, wmv, flv, webm |
+| **Documents** | pdf, doc, docx, txt, rtf, odt |
+| **Spreadsheets** | xls, xlsx, csv, ods |
+| **Audio** | mp3, wav, flac, aac, ogg |
+| **Archives** | zip, tar, gz, rar, 7z |
+| **Others** | Any unmatched extensions |
 
 ---
 
-# Examples
+## Examples
 
-## 1. Organize an entire directory (Copy Mode)
+### 1. Organize an entire directory (Copy Mode)
 
-Copies every supported file while leaving the originals untouched.
+Copies files into their respective categorized folders while leaving the originals untouched.
 
 ```bash
 ogzf "MyMainFolder"
 ```
 
----
+### 2. Move files while excluding specific paths
 
-## 2. Move files while excluding specific paths
-
-Exclude directories or files by providing a comma-separated list.
+Exclude directories or files using a comma-separated list.
 
 ```bash
 ogzf "MyMainFolder" --move "excluded/folder,file1/333"
 ```
 
----
+### 3. Organize only selected files or folders
 
-## 3. Organize only selected files or folders
-
-Inclusive mode ignores everything except the listed paths.
+Inclusive mode ignores everything except the specified paths.
 
 ```bash
 ogzf "MyMainFolder" exclude-all "included/files,files/1,files/2/2"
 ```
 
----
+### 4. Inclusive Mode with Move
 
-## 4. Inclusive Mode with Move
-
-Move only the specified files or directories.
+Moves only the specified files or directories.
 
 ```bash
 ogzf "MyMainFolder" --move exclude-all "included/files,files/1,files/2/2"
@@ -129,24 +117,23 @@ ogzf "MyMainFolder" --move exclude-all "included/files,files/1,files/2/2"
 
 ---
 
-# Copy vs Move
+## Copy vs Move
 
 ### Copy Mode (Default)
 
-* Original files remain in place.
-* Organized copies are created.
-* Recommended for first-time usage.
+- Original files remain untouched.
+- Organized copies are created.
+- Recommended for first-time usage.
 
 ```bash
 ogzf "Downloads"
 ```
 
----
-
 ### Move Mode
 
-* Files are moved into the organized folders.
-* Original locations become empty.
+- Files are moved into categorized folders.
+- Original locations no longer contain the moved files.
+- Requires explicit use of `--move` or `-m`.
 
 ```bash
 ogzf "Downloads" --move
@@ -154,9 +141,9 @@ ogzf "Downloads" --move
 
 ---
 
-# Excluding Files or Folders
+## Excluding Files or Folders
 
-You can prevent specific files or directories from being processed by passing a comma-separated list.
+You can exclude specific files or directories by providing a comma-separated list.
 
 Example:
 
@@ -164,11 +151,11 @@ Example:
 ogzf "Projects" "node_modules,.git,archive"
 ```
 
----
+The specified paths will be excluded from processing.
 
-# Inclusive Mode (`exclude-all`)
+## Inclusive Mode (`exclude-all`)
 
-Instead of excluding paths, you can choose to organize **only** specific files or directories.
+Instead of excluding paths, you can choose to organize only specific files or directories.
 
 Example:
 
@@ -176,68 +163,66 @@ Example:
 ogzf "Projects" exclude-all "Photos,Documents/Invoices"
 ```
 
-Everything else inside the target directory will be ignored.
+Everything outside the specified paths will be ignored.
 
 ---
 
-# Duplicate File Handling
+## Duplicate File Handling
 
-If multiple files share the same filename, OGZF automatically renames the new file to avoid overwriting existing ones.
+OGZF automatically handles filename collisions to prevent existing files from being overwritten.
 
 For example:
 
-```
+```text
 photo.jpg
 photo (1).jpg
 photo (2).jpg
 ```
 
-No files are lost during organization.
+This helps prevent accidental overwriting when multiple files share the same name.
 
 ---
 
-# Safety
+## Safety
 
-OGZF is designed with safety in mind.
+OGZF is designed with safety in mind:
 
-* Uses **copy mode** by default.
-* Never overwrites existing files.
-* Automatically resolves filename collisions.
-* Processes directories recursively.
-* Requires explicit `--move` to remove originals.
-
----
-
-# Requirements
-
-* Linux
-* Bash
-* Standard GNU utilities
-
-No additional packages or dependencies are required.
+- Copy mode is enabled by default.
+- Existing destination files are not intentionally overwritten.
+- Filename collisions are handled automatically.
+- Directories are processed recursively.
+- Moving files requires explicit use of `--move`.
 
 ---
 
-# License
+## Requirements
 
-This project is licensed under the MIT License.
+- Linux
+- Bash
+- Standard GNU utilities
+
+No additional packages or external dependencies are required.
 
 ---
 
-# Contributing
+## License
 
-Contributions are welcome.
+This project is licensed under the **MIT License**. See the `LICENSE` file for details.
+
+## Contributing
+
+Contributions are welcome!
 
 1. Fork the repository.
 2. Create a feature branch.
 3. Commit your changes.
-4. Push the branch.
+4. Push your branch.
 5. Open a Pull Request.
 
 ---
 
-# Author
+## Author
 
-Created by **Raúl Pathania**
+**Raúl Pathania**
 
-If you find this project useful, consider giving the repository a ⭐ on GitHub.
+If you find OGZF useful, consider giving the repository a ⭐ on GitHub!
